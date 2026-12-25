@@ -43,6 +43,8 @@ Cubit kararı verir ("Kozmetik kartına git, kız"). Yürüme, zıplama ve yay h
    - `expenses.reason`: `forced` (mecburi) ve `planned` eklenir.
    - `categories`: `key`, `fixed`, `essential`.
    - `targets` (ay, kalem, hedef): limitten ayrıdır.
+   - `gold_circles` (ad, tür, adet, tutar, başlangıç ayı, kendi sırası), `gold_members` (sıra, ad, verilen tutar, tarih), `gold_ledger` (kim, yön, tür, adet, tutar, tarih, vesile). `expenses.source` bu kayıtlara bağlanır.
+   - `month_extra` (ay, ek gelir).
    - `goals`, `goal_entries`, `waiting_items` (3 gün), `skipped_items` (vazgeçilen), `advice_uses` (ayda 5 soru).
 5. **Maaş** artık zorunlu, `income` boş olamaz.
 6. **Font:** Baloo 2 ve Nunito yerine Playpen Sans.

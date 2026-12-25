@@ -1,4 +1,4 @@
-# Arayüz kuralları (sürüm 8)
+# Arayüz kuralları (sürüm 9)
 
 Kaynak: `prototip/index.html`. Bu dosya önceki sürümün yerine geçer. Hesap kuralları HESAP.md'de, karakter KARAKTER.md'de. Yetişkinler için bir para uygulaması: arayüz düzenli ve bilgi dolu, sıcaklık karakterden gelir.
 
@@ -97,7 +97,6 @@ Bu bölüm eski "özet kartı" yerleşiminin yerine geçer. Manzara kart değild
 - **Bulut sayısı yüzdeye bağlıdır:** iyi ve normal hâlde `1 + floor(limitin dolan kısmı x 4)`, 1 ile 5 arası.
 - Güneşin yeri ayın günüdür, ön tepe birikmiş harcamadır, kesik çizgi limittir.
 - **Karakter ön tepenin çizgisinde durur** (`tepeY(x)`), yürürken çizgiyi izler. Konunca yalnız ön tepe sarsılır.
-- Kaydırınca gök 0,42, dağlar 0,2 oranında geride kalır.
 
 ## Sekme değişince zıplama
 
@@ -186,6 +185,26 @@ Sonra: ilerleme çizgisinde dört durak, hedef / kalan / ayda gereken, hızlı e
 
 Tam sayfa: sarı oval tepede `hmm` duruşu, "Dur, buna gerçekten ihtiyacın var mı?", dört özellik, iki fiyat, "Evet, var" ve "Haklısın, vazgeçtim".
 
+## Altın günü ve altın defteri
+
+Kaynak: `altin`, `gunYaz`, `kisiYaz`, `toplaS`, `verYaz`. Ana ekranda "Altın günü" kartından ya da alttaki "Altın defteri" düğmesinden açılır.
+
+- **Gün:** kişi sayısı ay sayısıdır (2-24). Başladığı ay, her ay verilen (para, gram, çeyrek, yarım, tam), TL karşılığı, her ayın sahibi, kullanıcının kendi ayı. Birden çok gün olabilir.
+- Üstte ay ay yuvarlaklar: verilen yeşil onay, kendi ayı sarı altın, geçmiş ve yazılmamış ay pembe, bu ay çerçeveli.
+- "Sıran" ve "Toplayacağın" hep görünür. Büyük düğme bu ayın işidir: "Elif için verdim, 9.500 TL" ya da "Topladım, 66.500 TL".
+- "Kime, ne zaman verdin?" listesinde her kişinin adı, verilen tutar ve tarih düzenlenir, geri alınır.
+- **Altın defteri:** günden bağımsız kayıt. Kim, verdim ya da aldım, ne, kaç tane, TL karşılığı, tarih, vesile (düğün, nişan, doğum, sünnet, borç).
+
+## Kaydı düzeltme
+
+"Son harcamalar"da ve kalem penceresinde her satır dokunulur. Tutar, kalem, gün ve neden değişir ya da kayıt silinir. Altın günü ödemesi kendi sayfasında, altın defteri kaydı kendi penceresinde düzelir.
+
+## Akıcılık
+
+- Karakter saniyede en çok 34 kez çizilir, yeri her karede güncellenir. Aynı yolun titremeli hâlleri saklanır (`yollar`), piksel yoğunluğu 2 ile sınırlıdır. Flutter'da karşılığı: `Path` önbelleği ve karakterin ayrı `RepaintBoundary` içinde olması.
+- Ekran dışındaki karakter çizilmez, sayfa çevrilirken karakterler durur.
+- Sürekli oynayan zemin yoktur (bulutlar durur, yağmur adımlıdır). Kaydırırken hiçbir şey yeniden hesaplanmaz.
+
 ## Hatırlatmalar
 
 - **Günde en fazla bir bildirim.** Akşam yoklaması varsayılan 20.30; o gün harcama yazıldıysa gönderilmez. Aynı gün 3. gün bildirimi varsa yoklama gönderilmez.
@@ -198,4 +217,4 @@ Tam sayfa: sarı oval tepede `hmm` duruşu, "Dur, buna gerçekten ihtiyacın var
 
 - Metinler kodda durmaz, DIL.md'ye uyar.
 - Uygulamada örnek veri bulunmaz. `ORN`, `demo()` ve sunum düğmeleri aktarılmaz.
-- Kenar boşluğu 14-18, kart köşesi 22-26, düğme 16, en küçük dokunma alanı 44.
+- Kenar boşluğu 16, kartlar arası 10, bölüm arası 20, kart köşesi 22-26, düğme 16, en küçük dokunma alanı 44.

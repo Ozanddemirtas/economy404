@@ -82,6 +82,19 @@ Girdi: ad, fiyat. Gösterilen: maaştaki payı, kaç günlük emek (`fiyat / (ma
 - **Mecburum:** aynı ekran, kayıt mecburi yazılır, karakter sorgulamaz.
 - Bedavada ayda 5 soru, Pro'da sınırsız. Bekletilene tekrar bakmak hak yemez.
 
+## Altın günü
+
+- Bu ayın borcu: her gün için, ay sürüyorsa, sıra kullanıcıda değilse ve henüz verilmediyse aylık tutar. "Ödenecek"e eklenir, serbest paradan düşer.
+- Verilince kalemin harcamasına tek kayıt girer (gün, kişi adı). Geri alınınca aynı kayıt silinir. Geçmiş ayların kaydı bütçeyi etkilemez.
+- Sıra kullanıcıdaysa o ay borç yoktur. Toplayacağı: `aylık tutar x (kişi - 1)`.
+- "Topladım" üç yol sunar: bu ayın bütçesine ekle (`ek`, yalnız o ay geçerli gelir), kavanoza at (Pro ve hedef varsa), kenarda dursun.
+- Temel ihtiyaç grubundadır: söz verilmiş ödemedir, karakter kızmaz.
+- Altın defterine bu ay "Verdim" yazılırsa ve "Bu ayki bütçemden düş" açıksa Hediye kalemine `planlı` girer.
+
+## Ay değişimi
+
+Ay başında kalemlerin olağan harcaması "geçen ay" olur, kayıtlar sıfırlanır, limitler kalır, soru hakkı 5'e döner, `ek` sıfırlanır, ayın toplamı 12 aylık geçmişe yazılır. Beklettiklerin gün gün azalır.
+
 ## Ücret
 
 | Ürün | Tür | Fiyat |

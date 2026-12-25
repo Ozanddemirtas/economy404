@@ -4,7 +4,7 @@ const Chibi=(()=>{
 const INK='#35193f',TAU=Math.PI*2,sin=Math.sin,cos=Math.cos,abs=Math.abs,mix=(a,b,t)=>a+(b-a)*t;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // --- SVG yolunu noktalara açar (yalnız M L C Q Z) ---
-const cache=new Map();
+const cache=new Map(),yollar=new Map();
 function pts(d){let r=cache.get(d);if(r)return r;const k=d.match(/[MLCQZ]|-?[\d.]+/g);let i=0,x=0,y=0,c='';r=[];r.closed=/Z/.test(d);const n=()=>+k[i++];
  while(i<k.length){if(/[MLCQZ]/.test(k[i]))c=k[i++];if(c==='Z')break;
   if(c==='M'||c==='L'){const a=n(),b=n();if(c==='L')for(let j=1;j<5;j++)r.push([mix(x,a,j/5),mix(y,b,j/5)]);x=a;y=b;r.push([x,y]);if(c==='M')c='L'}
@@ -13,15 +13,17 @@ function pts(d){let r=cache.get(d);if(r)return r;const k=d.match(/[MLCQZ]|-?[\d.
 class Pen{constructor(c){this.c=c;this.seed=0;this.lw=3}
  j(p,s=this.seed,a=.55){return[p[0]+a*sin(p[0]*.13+p[1]*.09+s*2.3),p[1]+a*sin(p[1]*.12-p[0]*.08+s*3.1)]}
  trace(d,s,a){const c=this.c;c.beginPath();const P=pts(d);P.forEach((p,i)=>{const q=this.j(p,s,a);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});if(P.closed)c.closePath()}
- fill(d,f){this.trace(d);this.c.fillStyle=f;this.c.fill()}
- out(d,w=1){const c=this.c;c.lineJoin=c.lineCap='round';c.strokeStyle=INK;this.trace(d);c.lineWidth=this.lw*w;c.stroke();this.trace(d,this.seed+1.7,.9);c.globalAlpha=.35;c.lineWidth=this.lw*w*.45;c.stroke();c.globalAlpha=1}
+ // aynı yol ve titreme için hesaplanmış Path2D saklanır; telefonda asıl yük burasıydı
+ yol(d,s=this.seed,a=.55){const k=d+'|'+s+'|'+a;let P=yollar.get(k);if(P)return P;if(yollar.size>5000)yollar.clear();P=new Path2D();const T=pts(d);T.forEach((p,i)=>{const q=this.j(p,s,a);i?P.lineTo(q[0],q[1]):P.moveTo(q[0],q[1])});if(T.closed)P.closePath();yollar.set(k,P);return P}
+ fill(d,f){this.c.fillStyle=f;this.c.fill(this.yol(d))}
+ out(d,w=1){const c=this.c;c.lineJoin=c.lineCap='round';c.strokeStyle=INK;c.lineWidth=this.lw*w;c.stroke(this.yol(d));c.globalAlpha=.35;c.lineWidth=this.lw*w*.45;c.stroke(this.yol(d,this.seed+1.7,.9));c.globalAlpha=1}
  shape(d,f,w){this.fill(d,f);this.out(d,w)}
  // ucu incelen kalem darbesi
- line(d,w=1,col=INK,a=1,taper=.12){const P=pts(d).map(p=>this.j(p)),n=P.length-1,L=[],R=[],c=this.c;P.forEach((p,i)=>{const q=P[Math.max(0,i-1)],r=P[Math.min(n,i+1)],dx=r[0]-q[0],dy=r[1]-q[1],l=Math.hypot(dx,dy)||1,h=this.lw*w*.5*(taper+(1-taper)*Math.pow(sin(Math.PI*i/n),.55));L.push([p[0]-dy/l*h,p[1]+dx/l*h]);R.unshift([p[0]+dy/l*h,p[1]-dx/l*h])});
-  c.beginPath();L.concat(R).forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.globalAlpha=a;c.fillStyle=col;c.fill();c.globalAlpha=1}
+ line(d,w=1,col=INK,a=1,taper=.12){const c=this.c,k=d+'~'+this.seed+'~'+(this.lw*w).toFixed(2)+'~'+taper;let O=yollar.get(k);if(!O){if(yollar.size>5000)yollar.clear();const P=pts(d).map(p=>this.j(p)),n=P.length-1,L=[],R=[];P.forEach((p,i)=>{const q=P[Math.max(0,i-1)],r=P[Math.min(n,i+1)],dx=r[0]-q[0],dy=r[1]-q[1],l=Math.hypot(dx,dy)||1,h=this.lw*w*.5*(taper+(1-taper)*Math.pow(sin(Math.PI*i/n),.55));L.push([p[0]-dy/l*h,p[1]+dx/l*h]);R.unshift([p[0]+dy/l*h,p[1]-dx/l*h])});
+  O=new Path2D();L.concat(R).forEach((p,i)=>i?O.lineTo(p[0],p[1]):O.moveTo(p[0],p[1]));O.closePath();yollar.set(k,O)}c.globalAlpha=a;c.fillStyle=col;c.fill(O);c.globalAlpha=1}
  oval(x,y,a,b,f,w=1,rot=0){const c=this.c,q=this.j([x,y],this.seed,.3);c.beginPath();c.ellipse(q[0],q[1],a,b,rot,0,TAU);if(f){c.fillStyle=f;c.fill()}if(w){c.strokeStyle=INK;c.lineWidth=this.lw*w;c.stroke()}}
  // omuzdan ele giden yumuşak kol / bacak
- limb(a,m,b,w,f,w2=w){const c=this.c,go=(k,col)=>{for(let i=0;i<=16;i++){const t=i/16,u=1-t,x=u*u*a[0]+2*u*t*m[0]+t*t*b[0],y=u*u*a[1]+2*u*t*m[1]+t*t*b[1];c.beginPath();c.arc(x,y,mix(w,w2,t)/2+k,0,TAU);c.fillStyle=col;c.fill()}};go(this.lw*.95,INK);go(0,f)}}
+ limb(a,m,b,w,f,w2=w){const c=this.c;c.lineCap='round';c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo(m[0],m[1],b[0],b[1]);const g=(w+w2)/2;c.strokeStyle=INK;c.lineWidth=g+this.lw*1.9;c.stroke();c.strokeStyle=f;c.lineWidth=g;c.stroke()}}
 const flip=d=>{let i=0;return d.replace(/-?[\d.]+/g,n=>i++%2?n:String(-n))};
 const at=(c,x,y,r,f)=>{c.save();c.translate(x,y);c.rotate(r);c.translate(-x,-y);f();c.restore()};
 // --- yüz ifadeleri ---
@@ -156,7 +158,7 @@ Object.assign(METELIK,{belly:null,pad:PAD,shape:soft,
   if(!s.kick)sole(p,88,-11,.5,K.foot||K.leg,K.pad,.88);
   c.save();c.translate(-8,-74+s.hy);c.rotate(s.hr);c.scale(1.12,1.12);K.back(p,o);K.head(p,o,s.e);c.restore();
   for(const q of[-1,1]){c.save();c.translate(-8+q*29,-7);p.shape('M-17 0C-18 -9 -9 -12 0 -12C9 -12 18 -9 17 0C16 8 -16 8 -17 0Z',K.leg);p.line('M-5 0L-5 5',.65);p.line('M5 0L5 5',.65);c.restore()}}});
-const both=(p,d,f,w)=>{p.shape(d,f,w);p.shape(flip(d),f,w)},clip=(p,d,f)=>{p.c.save();p.trace(d);p.c.clip();f();p.c.restore()};
+const both=(p,d,f,w)=>{p.shape(d,f,w);p.shape(flip(d),f,w)},clip=(p,d,f)=>{p.c.save();p.c.clip(p.yol(d));f();p.c.restore()};
 const coin=(p,x,y,r)=>{p.oval(x,y,r,r,'#ffd452',.8);p.line(`M${x-r*.3} ${y-r*.25}L${x+r*.08} ${y-r*.55}L${x+r*.08} ${y+r*.55}`,.8,INK,1,.85)};
 // boyunluklar
 const WEAR={
@@ -268,9 +270,9 @@ class C{
   p.shape('M-14 -50C18 -64 58 -60 80 -42C96 -28 94 -4 78 0L-22 0Z',K.torso||K.arm);p.line('M56 -38Q66 -22 60 -2',.7,INK,.5);for(let i=0;i<4;i++)p.line(`M${30+i*6} -3L${38+i*6} -14`,.6,K.shade,.4);
   const h=fn=>{c.save();c.translate(-14,-74+s.hy);c.rotate(s.hr);c.scale(1.12,1.12);if(!K.cat)c.scale(1.13,.94);fn();c.restore()};h(()=>K.back(p,o));h(()=>K.head(p,o,s.e));
   for(const q of[-1,1]){c.save();c.translate(-14+q*38,1);c.rotate(q*-1.95+(q<0?Math.PI:0));c.scale(.82,q<0?-1.12:1.12);p.shape(K.arms.fill,K.arm,1.1);if(K.arms.hand)p.shape(K.arms.hand,K.skin,.9);c.restore()}}
- draw(){const cv=this.cv,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const d=Math.min(3,devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ draw(){const cv=this.cv,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
   const c=this.x,s=this.s,p=this.p,K=LOOKS[this.look],u=h/((this.o.view||246)*(this.o.face||this.o.still?1.13:K.tall||1));c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.translate(w/2,h*(this.o.foot??.9));c.scale(u,u);
-  p.lw=Math.min(4.2,Math.max(2.7,1.5/u));p.seed=still?0:Math.floor(performance.now()/150)%5;
+  p.lw=Math.min(4.2,Math.max(2.7,1.5/u));p.seed=still?0:Math.floor(performance.now()/170)%3;
   const jl=still?0:this.jl||0,o={zip:jl*38,turn:s.turn,hair:this.hair,hip:s.hip,blink:this.blink<0,lookX:this.look_[0],lookY:this.look_[1],mouth:s.mouth,talk:s.talk,tear:s.tear,cat:K.cat,ey:K.ey||0,lid:K.lid,mz:K.mz,dis:K.dis,nose:K.nose,under:K.under,eye:K.eye,iris:K.iris,browW:K.browW,lash:K.lash,shut:K.shut,tail:sin(performance.now()/420)+this.hair*3,ear:sin(performance.now()/1900)>.93?.12:0};
   const f={L:s.lf,R:s.rf},hand=(q,sd,low)=>()=>{
    // Kol gövdenin devamıdır: kökü açık çizilir, omuzda çizgi yoktur, dolgu gövde çizgisini örter.
@@ -304,6 +306,7 @@ class C{
    if(e.k==='z'){c.translate(e.t*12,-e.t*20);const k=.6+e.t*.4;c.scale(k,k);c.globalAlpha=Math.min(1,2-e.t);p.line('M-6 -6L6 -6L-6 6L6 6',1.3,INK,1,.7)}
    c.restore()}}
 }
-function loop(n){const dt=Math.min(.04,(n-last)/1000||0);last=n;Chibi.tick?.(dt);for(const k of all){if(!k.cv.isConnected){all.delete(k);continue}const r=k.cv.getBoundingClientRect();if(k.s&&(r.bottom<-40||r.top>innerHeight+40))continue;if(still&&k.s&&k.act===k.pa){k.t+=dt;k.draw();continue}k.pa=k.act;k.step(still?.3:dt);k.draw()}requestAnimationFrame(loop)}
+// konum her karede, çizim saniyede en çok 34 kez; ekranda görünmeyen hiç çizilmez
+let cz=0;function loop(n){const dt=Math.min(.04,(n-last)/1000||0);last=n;Chibi.tick?.(dt);if(n-cz<28)return requestAnimationFrame(loop);const D=Math.min(.05,(n-cz)/1000);cz=n;for(const k of all){if(!k.cv.isConnected){all.delete(k);continue}const r=k.cv.getBoundingClientRect();if(Chibi.dur&&k.s||!r.width||k.s&&(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth))continue;if(still&&k.s&&k.act===k.pa){k.t+=D;k.draw();continue}k.pa=k.act;k.step(still?.3:D);k.draw()}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 return{looks:LOOKS,make:(...a)=>new C(...a),still,tick:null}})();
