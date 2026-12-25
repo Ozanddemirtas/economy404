@@ -1,0 +1,38 @@
+[
+  {
+    "id": "kiz",
+    "status": "hazir",
+    "folder": "assets/danisman/kiz",
+    "name": {"tr": "Kuru", "en": "Kuru"},
+    "lines": {
+      "tr": {
+        "greeting": "Selam, ben Kuru! Paran nereye gidiyor, beraber bakalım.",
+        "privacy": "Aramızda kalacak, söz!",
+        "over": "Pat pat! {category} limitini {amount} aştın.",
+        "cooldown": "Kalan günlerde biraz yavaşlayalım mı?",
+        "better": "Süper! {category} geçen aydan {amount} az.",
+        "onTrack": "{category} yolunda. {amount} daha var.",
+        "noLimit": "{category} için {amount} yazdın.",
+        "empty": "{category} için henüz harcama yok.",
+        "askReason": "Yazdım! Bu neydi?",
+        "tap": ["Beni tutup bir kartın üstüne bıraksana!", "Hihi, gıdıklanıyorum.", "Bugün bir şey aldın mı? Yaz, unutma."]
+      },
+      "en": {
+        "greeting": "Hi, I'm Kuru! Let's see where your money goes.",
+        "privacy": "Our secret, promise!",
+        "over": "Pat pat! You're {amount} over on {category}.",
+        "cooldown": "Shall we slow down for the rest of the month?",
+        "better": "Great! {category} is {amount} lower than last month.",
+        "onTrack": "{category} is on track. {amount} left.",
+        "noLimit": "You logged {amount} for {category}.",
+        "empty": "Nothing spent on {category} yet.",
+        "askReason": "Got it! What was it?",
+        "tap": ["Drag me onto a card!", "Hehe, that tickles.", "Bought anything today? Write it down."]
+      }
+    }
+  },
+  {"id": "erkek", "status": "yakinda", "folder": "assets/danisman/erkek", "name": {"tr": "Erkek", "en": "Boy"}},
+  {"id": "kedi", "status": "yakinda", "folder": "assets/danisman/kedi", "name": {"tr": "Kedi", "en": "Cat"}},
+  {"id": "kopek", "status": "yakinda", "folder": "assets/danisman/kopek", "name": {"tr": "Köpek", "en": "Dog"}},
+  {"id": "sincap", "status": "yakinda", "folder": "assets/danisman/sincap", "name": {"tr": "Sincap", "en": "Squirrel"}}
+]

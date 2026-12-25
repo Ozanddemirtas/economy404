@@ -94,7 +94,7 @@ Girdi: ad, fiyat. Gösterilen: maaştaki payı, kaç günlük emek (`fiyat / (ma
 - **Pro:** sınırsız "Alayım mı?", ay sonu tahmini, hedef ve kumbara, 12 aylık geçmiş.
 - **Bedava:** geri kalan her şey; kalem kalem karşılaştırma, "Neden harcadın?", yedek ve ay özeti kartı dahil.
 - Satın alma ekranında karakter "Dur, buna gerçekten ihtiyacın var mı?" der. "Haklısın, vazgeçtim" deyince "Aferin! 7,99 $ cebinde kaldı."
-- `budgettrack` deposundaki TASARIM.md eski fiyat ve Pro listesini taşır, geçersizdir.
+- `docs/eski/TASARIM.md` eski fiyat ve Pro listesini taşır, geçersizdir.
 
 ## Test örnekleri (maaş 45.000)
 
