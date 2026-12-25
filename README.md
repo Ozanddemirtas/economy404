@@ -4,7 +4,8 @@ Yalnız telefonda çalışan bütçe takibi. Farkı, harcamana tepki veren chibi
 
 | Klasör | İçinde |
 |---|---|
-| `lib/`, `test/`, `assets/`, `android/`, `ios/` | Flutter uygulaması (paket adı `budgettrack`). Tasarımın ilk hâlindedir; yapılacaklar `docs/MIMARI.md`'de. |
+| `lib/` | `main.dart` prototipi (`assets/uygulama`) tam ekran açar. İlk Flutter ekranları duruyor, `main_eski.dart` ile çalışır. Ekranlar yazıldıkça `main.dart` onlara geçecek, bkz. `docs/MIMARI.md`. |
+| `test/`, `assets/`, `android/`, `ios/` | Testler, varlıklar ve platform klasörleri |
 | `docs/` | Kurallar: MIMARI, ARAYUZ, HESAP, KARAKTER, DIL. Çelişkide HESAP geçerlidir. `docs/eski/` yerine yenisi yazılmış ilk notlardır, kural sayılmaz. |
 | `prototip/` | `index.html` tarayıcıda açılır. Kaynağı `kaynak/`, birleştirme `birlestir.py`. |
 | `ikon/` | Uygulama ikonu ve Android ön planı |
@@ -23,9 +24,9 @@ flutter run
 ## Prototipi değiştirmek
 
 ```
-python prototip/birlestir.py
-python apk/hazirla.py
-bash apk/derle.sh
+python prototip/birlestir.py     # prototip/index.html
+python apk/hazirla.py            # assets/uygulama, flutter run bunu açar
+bash apk/derle.sh                # yalnız deneme APK'sı için
 ```
 
 Playpen Sans, SIL Open Font License ile dağıtılır (`apk/kaynak/font/OFL-PlaypenSans.txt`).

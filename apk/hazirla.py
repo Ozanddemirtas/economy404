@@ -1,4 +1,4 @@
-"""Prototipi APK içeriğine çevirir. Önce prototip/birlestir.py, sonra bu, sonra derle.sh. Gerekli: pip install pillow"""
+"""Prototipi APK ve Flutter içeriğine (assets/uygulama) çevirir. Önce prototip/birlestir.py, sonra bu, sonra derle.sh. Gerekli: pip install pillow"""
 import re,shutil
 from PIL import Image
 from pathlib import Path
@@ -18,6 +18,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#fff;overscroll-behavi
 </style></head>'''
 s=s.replace('</head>',css,1).replace('width=device-width,initial-scale=1','width=352,user-scalable=no')
 shim='''<script>(()=>{let f=null,son='';const yaz=()=>{try{if(!f)return;const j=JSON.stringify(f());if(j!==son)localStorage.setItem('kuru',son=j)}catch{}};let d={};try{d=JSON.parse(localStorage.getItem('kuru'))||{}}catch{}
+window.Kabuk??={gece:g=>window.KabukKanal?.postMessage(g?'1':'0')};
 window.claude={hot:{data:d,snapshot:g=>{f=g;yaz()}}};setInterval(yaz,2000);document.addEventListener('visibilitychange',yaz);addEventListener('pagehide',yaz)})()</script>'''
 i=s.rindex('<script>',0,s.rindex('<script>'));s=s[:i]+shim+s[i:]
 def r(a,b):
@@ -28,7 +29,9 @@ r('const start=d=>{','''// geri tuşu: önce pencere, sonra ana ekran, sonra ç�
 window.geri=()=>{if(turn.busy)return true;if($('.sheet')){const f=scr.querySelector('.sheet [data-a=close]');if(f)f.click();else $('.sheet').remove();return true}if(['pay','cats','spent','limits'].includes(st.view)){acts.back();return true}if(st.view==='ask'&&st.q){st.q=null;draw();return true}if(['ask','cmp','goal'].includes(st.view)){go('home');return true}return false};
 const koyu=()=>{try{Kabuk.gece(scr.dataset.m==='bad'&&['home','cmp'].includes(st.view))}catch{}};new MutationObserver(koyu).observe(scr,{attributes:true,attributeFilter:['data-m','data-v']});
 const start=d=>{''')
-(A/'index.html').write_text(s,encoding='utf-8')
+(A/'index.html').write_text(s,encoding='utf-8',newline='\n')
+# aynı içerik Flutter uygulamasının içinde de çalışır (lib/main.dart)
+U=B.parent/'assets'/'uygulama';shutil.rmtree(U,ignore_errors=True);shutil.copytree(A,U)
 fg=Image.open(B.parent/'ikon'/'ikon_on_plan_1024.png').convert('RGBA');ic=Image.open(B.parent/'ikon'/'ikon_1024.png').convert('RGBA')
 for n,k in(('mdpi',1),('hdpi',1.5),('xhdpi',2),('xxhdpi',3),('xxxhdpi',4)):
     d=H/'res'/f'mipmap-{n}';d.mkdir();ic.resize((int(48*k),)*2,3).save(d/'ic.png');fg.resize((int(108*k),)*2,3).save(d/'on.png')
