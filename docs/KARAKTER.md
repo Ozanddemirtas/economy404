@@ -2,6 +2,17 @@
 
 `prototip/index.html` tarayıcıda açılır ve hareketin kaynağıdır. `chibi.js` aynı karakter motorunun tek başına dosyasıdır. Bu not, TASARIM.md'deki PNG poz kararının yerine geçer: **poz görseli yok, karakter kodla çizilir ve eklemlerinden oynar.**
 
+
+## Oran: büyük baş, tombul gövde
+
+Bütün karakterler aynı kuralı izler, kaynak `chibi.js`.
+
+- Baş `BAS = 1,2` kat büyür, gövde, kol ve bacak `GX = 0,93`, `GY = 0,82` ile küçülür. Baş, boyun noktasından büyür; boyda baş yaklaşık üçte iki, gövde üçte bir görünür.
+- **Yanaklar yuvarlak ve dolgundur, sarkmaz.** `tombul(yol, yanak, çene)` başın alt yarısını yana şişirir, çeneyi yuvarlatır. Karaktere göre `yanak` ve `cene` değerleriyle ayarlanır.
+- Allık büyüktür, üstünde küçük parlaklık vardır, başın dışına taşmaz (`o.kafa` ile kırpılır).
+- Kollar 1,24 kat kalın, bacaklar kısa ve kalın, göbek yuvarlaktır.
+- **Jöle:** inişte, zıplamada ve yürürken göbek ile allık yaylanır (`jl`, en çok %11). Hareketi azalt açıksa oynamaz.
+
 ## Neden
 
 PNG pozlar arasında geçiş sert kalır. Burada kol, bacak, kafa, saç ve yüz ayrı oynar; hareketler birbirine karışır, saç gecikmeli savrulur, çizgi 150 ms'de bir hafifçe titreyip kalem hissi verir.

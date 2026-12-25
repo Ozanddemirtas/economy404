@@ -1,6 +1,6 @@
 # Mimari
 
-Üç durum var: **Kodda** (budgettrack'te yazılı), **Karar** (konuşuldu, kodda yok), **Öneri** (Ozan'ın onayı bekleniyor).
+Üç durum var: **Kodda** (`lib/` içinde yazılı), **Karar** (konuşuldu, kodda yok), **Öneri** (Ozan'ın onayı bekleniyor).
 
 ## Kararlar
 
