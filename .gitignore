@@ -1,0 +1,10 @@
+apk/uretilen/
+*.jks
+*.keystore
+key.properties
+*.idsig
+__pycache__/
+.DS_Store
+build/
+.dart_tool/
+.idea/
